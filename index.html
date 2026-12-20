@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf5ef">
+  <title>Hagemi · 三维主播</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./src/studio.css">
+  <script>
+    if (new URLSearchParams(location.search).get('overlay') === '1') {
+      document.documentElement.className = 'overlay'
+    }
+  </script>
+  <script type="importmap">
+    {"imports":{
+      "three":"./vendor/three/three.module.min.js",
+      "three/examples/jsm/geometries/RoundedBoxGeometry.js":"./vendor/three/RoundedBoxGeometry.js"
+    }}
+  </script>
+</head>
+<body>
+  <header class="ui">
+    <h1><span aria-hidden="true">✦</span> Hagemi <small data-i="studio">三维主播</small></h1>
+    <nav aria-label="Tools">
+      <a href="./examples/voice.html" data-i="voice">声音示例</a>
+      <button id="language" lang="en">EN</button>
+      <a id="overlay" href="?overlay=1" data-i="overlay" target="_blank" rel="noopener">透明窗口 ↗</a>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <div id="sky" class="ui" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span></div>
+    <canvas id="model" width="900" height="900" tabindex="0" aria-label="拖动或用左右方向键旋转角色"></canvas>
+    <div class="ui" id="status" role="status">
+      <span data-i="loading">正在绘制造型…</span>
+      <noscript>请开启 JavaScript。Please enable JavaScript.</noscript>
+    </div>
+    <div id="rotate" class="ui">
+      <output id="degrees">0°</output>
+      <button id="reset" data-i="reset">复位</button>
+    </div>
+    <div class="ui" id="colors" role="group" aria-label="Background">
+      <button data-swatch="day" aria-pressed="true" aria-label="Daylight"></button>
+      <button data-swatch="night" aria-pressed="false" aria-label="Night"></button>
+      <button data-swatch="grid" aria-pressed="false" aria-label="Transparency grid"></button>
+    </div>
+  </main>
+
+  <section class="ui" id="transport" aria-label="Animation">
+    <div class="row">
+      <div role="group" class="modes" aria-label="Motion">
+        <button data-motion="idle" data-i="idle">斜坐</button>
+        <button data-motion="glance" data-i="glance">回望</button>
+        <button data-motion="stand" data-i="stand">站姿</button>
+      </div>
+      <p data-i="drag">左右拖动旋转</p>
+      <button id="save" data-i="save">保存透明 PNG</button>
+    </div>
+    <div class="row">
+      <button id="play" aria-label="暂停"><span hidden>Play/Pause</span></button>
+      <input id="time" type="range" min="0" value="0" max="12" step="0.001" aria-label="动画进度">
+      <output id="clock" for="time">0.00 / 12.00</output>
+    </div>
+  </section>
+  <footer class="ui">
+    <a href="./docs/second-sip.mp4" data-i="clip" target="_blank" rel="noopener">实机片段 · 第二口 ↗</a>
+    <a href="./NOTICE.md">© CrossPet · CC BY-NC-SA 4.0</a>
+  </footer>
+  <script type="module" src="./src/studio.js"></script>
+  <script>
+    if (location.protocol === 'file:') {
+      document.getElementById('status').textContent = '请运行 node serve.mjs 再打开终端里的链接。 Run node serve.mjs and open the local URL.'
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>声音与口型 · Hagemi 3D</title>
+<style>
+:root{font:16px/1.6 system-ui,"Microsoft Yahei",sans-serif;color:#27213d;background:#f7f5fb;--grape:#693ca9;--muted:#706785}*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;align-content:center}
+main,footer{width:min(94%,1050px);margin:auto}
+main{display:grid;grid-template-columns:1.21fr 1fr;border-radius:24px;overflow:hidden;background:white;box-shadow:0 18px 56px #43366715}
+figure{margin:0;background:radial-gradient(ellipse at 75% 19%,#fffbf7,transparent 67%),linear-gradient(134deg,#dedafe,#f9eafa);display:grid;align-content:center;position:relative;padding:18px 0}
+canvas{width:100%;display:block;aspect-ratio:1}
+figcaption{text-align:center;font-weight:600;min-height:2.5em;font-size:clamp(15px,1.65vw,21px)}
+section{padding:clamp(21px,3vw,45px);display:grid;align-content:center}
+h1{font-size:26px;margin:0 0 18px;letter-spacing:.03em}
+button,label,select{cursor:pointer;font:inherit;color:inherit;background:white;border:none;border-radius:10px}
+button:hover,label:hover{background:#f6f3fc}
+button:focus-visible,label:focus-within,select:focus-visible{outline:3px solid #e7b367}
+#lines{display:grid;gap:4px;margin-bottom:18px}
+#lines button{display:flex;text-align:left;gap:12px;padding:11px 9px;font-size:15px;line-height:1.5}
+#lines button::before{content:attr(data-no);color:#8c79ad;font-size:13px;line-height:1.9;font-variant-numeric:tabular-nums}
+#lines [aria-pressed=true]{color:var(--grape);background:#f3edff;font-weight:650}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+#play,label{font-size:15px;flex:1;text-align:center;padding:10px 7px;min-width:7.3em;white-space:nowrap}
+#play{background:#51348c;color:white}#play:hover{background:#6444a7}
+label,select{border:1px solid #e4dff0}
+select{width:100%;font-size:14px;padding:8px;min-width:0}
+input{position:absolute;clip-path:inset(50%);height:1px;width:1px}
+small{font-size:13px;color:var(--muted);margin-top:10px}
+footer{display:flex;justify-content:space-between;gap:10px;padding:14px 2px;font-size:13px;color:var(--muted)}a{color:inherit}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}body{padding-top:12px}canvas{max-width:min(45svh,402px);margin:auto}section{padding:16px 20px}#lines button{padding:6px 9px}h1,#lines{margin-bottom:8px}figure{padding:2px 0}figcaption{min-height:2.2em}h1{font-size:20px}}
+</style>
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/examples/jsm/geometries/RoundedBoxGeometry.js":"../vendor/three/RoundedBoxGeometry.js"}}</script>
+<main>
+ <figure><canvas width="850" height="850" aria-label="斜坐的三维角色"></canvas><figcaption id="spoken"></figcaption></figure>
+ <section>
+ <h1>声音与口型</h1>
+ <div id="lines" aria-label="选择一句试演"></div>
+ <select id="voice" aria-label="朗读音色"></select>
+ <div class="controls"><button id="play" type="button" disabled>播放这句</button><label>换本地录音<input id="file" type="file" accept="audio/*"></label></div>
+ <small id="status" role="status">正在准备三维角色…</small>
+ <small>录音只在本页播放。切换台词可恢复示例。</small>
+ </section>
+</main>
+<footer><a href="../">返回造型预览</a><a href="../NOTICE.md">署名与许可</a></footer>
+<script type="module" src="./voice.js"></script>
+</html>

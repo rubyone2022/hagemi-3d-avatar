@@ -1,0 +1,10 @@
+* text=auto eol=lf
+# Preserve the exact published model and original third-party files.
+avatar/host.js -text
+vendor/three/** -text
+*.webp binary
+*.mp4 binary
+*.png binary
+*.mp3 binary
+*.wav binary
+*.ogg binary
