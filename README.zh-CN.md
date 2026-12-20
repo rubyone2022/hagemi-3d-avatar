@@ -1,6 +1,6 @@
 # Hagemi 三维主播
 
-[English](./README.md) · [声音与口型](./examples/README.md) · [署名和许可](./NOTICE.md)
+[首页](./README.md) · [English](./README.en.md) · [声音与口型](./examples/README.md) · [署名和许可](./NOTICE.md)
 
 用 Three.js 直接生成的三维主播。支持转动查看造型、逐帧看回望动作、导出透明 PNG，也可作为透明浏览器源。角色美术按 **CC BY-NC-SA 4.0** 分享，限非商业使用。通用预览工具按 **MIT** 分享。
 

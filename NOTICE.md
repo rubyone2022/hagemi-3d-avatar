@@ -14,6 +14,8 @@ Credit the creators, link to the license, retain source notices and indicate cha
 
 ## Gameplay
 
+The [silent preview](./docs/sip-preview.webp) is an excerpt of the same recording and carries the same terms. 首页的茶摊动图截自同一段实机录像，适用本节的片段使用说明。
+
 [Second sip](./docs/second-sip.mp4) is one short in-game demonstration with synthesized Mandarin commentary from the project. The avatar retains the credits and CC BY-NC-SA 4.0 terms above. The underlying game footage and mixed soundtrack are provided for viewing. This repository grants no separate license to reuse the game assets, soundtrack or voice. No game source, recording stems or speech model is distributed.
 
 [《第二口》](./docs/second-sip.mp4) 是一段含合成中文口播的实机演示。角色沿用上述署名及非商业许可。游戏画面与混音供观看，未另行授权提取使用游戏素材、配乐或声音。仓库不含游戏源码、单独音轨或语音模型。

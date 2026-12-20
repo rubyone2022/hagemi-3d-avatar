@@ -1,87 +1,44 @@
-# Hagemi 3D Avatar
+<p align="center">
+  <img src="./docs/hagemi.webp" width="100%" alt="Hagemi 三维虚拟主播。她戴着耳机斜坐在椅子上，转头看向屏幕，又回过头来眨了一下眼。">
+</p>
 
-[中文](./README.zh-CN.md) · [Voice example](./examples/README.md) · [Art credits](./NOTICE.md)
+<p align="center">
+  <a href="./README.en.md">English</a>　·　<a href="./README.zh-CN.md">中文使用指南</a>　·　<a href="https://github.com/rubyone2022/hagemi-3d-avatar/archive/refs/heads/main.zip">下载完整项目</a>　·　<a href="./NOTICE.md">署名与许可</a>
+</p>
 
-A cat-eared streamer built from Three.js geometry. Drag to inspect the model, scrub a reaction, or capture the avatar on a transparent background. The character and renders are **CC BY-NC-SA 4.0** for noncommercial use. The preview tools are **MIT**.
+**Hagemi 是一位可以坐在游戏画面角落里的三维虚拟主播。** 她握着手柄看向屏幕，听见动静时耳朵轻轻一抖。等她转过头，发梢和尾巴还会多晃一下。
 
-![Six-second glance and wink, rendered from the seated rig](./docs/glance.webp)
+这套 Three.js 工程把角色造型、动作和口型分开控制。你可以在浏览器里绕着她看一圈，给她换一段配音，或者把透明的角色画面放进自己的游戏实况。
 
-**[Watch the tea stall clip with sound · 9.64 s](./docs/second-sip.mp4)**
-Watch the lower left as the cup comes back up. The streamer waits for the second sip before laughing. The clip includes Mandarin commentary, subtitles and game audio. [Direct MP4](https://raw.githubusercontent.com/rubyone2022/hagemi-3d-avatar/main/docs/second-sip.mp4) · [Usage and credits](./NOTICE.md#gameplay)
+## 她为什么又喝了一口？
 
-## Run locally
+茶里放了盐，还加了奶。说好只尝尝，结果杯子又举起来了。留意左下角，她等第二口喝完才笑。
 
-Use Node.js 20 or newer and a WebGL 2 browser with import map support. Download the repository, extract it and run the following from its root.
+<p align="center">
+  <a href="https://raw.githubusercontent.com/rubyone2022/hagemi-3d-avatar/main/docs/second-sip.mp4"><img src="./docs/sip-preview.webp" width="100%" alt="茶摊实机动图，左下角的主播跟着喝茶动作回头。点击打开有声片段。"></a>
+  <br>
+  <strong><a href="https://raw.githubusercontent.com/rubyone2022/hagemi-3d-avatar/main/docs/second-sip.mp4">▶ 看有声版《第二口》</a></strong>　·　9.64 秒　·　中文口播与游戏原声
+</p>
 
-```sh
-node serve.mjs
-```
+这段表演跟着实机录像编排。创作者可以自己决定她在哪一秒接话，什么时候只回头看一眼。想换一句吐槽时，可以保留原来的游戏画面。
 
-Open [the studio](http://127.0.0.1:4173/) on the same machine. The bundled Three.js modules let the preview work offline. There is no installation or build step. Stop the server with Ctrl+C. Set the `PORT` environment variable if 4173 is taken.
+## 从侧脸到一声笑
 
-![Studio with seated avatar, view controls and a scrubber](./docs/studio.jpg)
+- **转过去，看看她的侧脸。** 猫耳、发髻、分层卷发、耳机和椅背都有立体结构。拖动视角，能看见发束绕过肩膀，手柄藏在袖口之间。
+- **把回望放慢看。** 视线先动，头和肩膀跟上，发梢随后回落。预览里可以切换斜坐、回望和站姿，也可以把时间轴停在一次眨眼上。
+- **让她说自己的台词。** [声音示例](./examples/README.md)有四句短台词，支持浏览器朗读和无声口型回放。选择自己的录音，播放器会在本机估算张嘴和圆唇幅度。
+- **把她放进画面。** 可保存透明 PNG，或把透明窗口作为 OBS 浏览器源。要精确到某一帧，可以按时间指定视线、眨眼、单眼眨动和口型。
 
-- **Inspect** the seated pose, glance or standing model. Drag horizontally to turn, double-click to reset, or focus the canvas and press the arrow keys. Hold Shift for 15° steps.
-- **Save PNG** exports the character with alpha at the canvas resolution. The background is for inspection only.
-- **Overlay** opens a transparent page without controls. Use [this URL](http://127.0.0.1:4173/?overlay=1&motion=idle&size=720&paused=0) as a local browser source with a 720 × 720 viewport. Keep the server running. For noncommercial use, credit the art sources in your production.
-- **Voice demo** opens [the example player](http://127.0.0.1:4173/examples/voice.html). Play a sample line, inspect its timing without sound, or load a local recording. The local file stays in your browser. Online speech voices may send the selected text to a speech provider. See [examples/voice.html](./examples/voice.html) and the [audio notes](./examples/README.md).
+![Hagemi 的预览台，带旋转角度、动作切换、播放进度和透明导出](./docs/studio.jpg)
 
-### URL controls
+## 在浏览器里试试
 
-| Query parameter | Values |
-| --- | --- |
-| `motion` | `idle` (12 s), `glance` (6 s), `stand` (6 s) |
-| `yaw` | Degrees added to the authored view |
-| `t` / `paused` | Start time in seconds / `1` to freeze, `0` to play. The default respects reduced motion. |
-| `size` | Square render size, 256–1536 px. Defaults to 900 in the studio and 720 in overlay mode. |
-| `overlay` / `lang` | `1` for the clean canvas / `en` or `zh` for the studio |
+用 Node.js 20 或更高版本和支持 WebGL 2 的浏览器。[下载并解压](https://github.com/rubyone2022/hagemi-3d-avatar/archive/refs/heads/main.zip)后，在项目根目录运行 `node serve.mjs`。Three.js 已随项目附带，无需安装依赖。
 
-## Use your own clock
+打开[本地预览](http://127.0.0.1:4173/?lang=zh)，选「回望」，把进度拖到 **3.6 秒**。想把这一眼放进自己的录屏，可以直接打开[透明窗口](http://127.0.0.1:4173/?overlay=1&motion=glance&size=720&paused=0)，也可以看[如何接入自己的时间轴](./README.zh-CN.md#接入自己的时间轴)。
 
-Place an HTML file next to `index.html` and serve it from the same directory. Create one avatar per square canvas.
+---
 
-```html
-<canvas id="host" width="720" height="720"></canvas>
-<script type="importmap">
-{
-  "imports": {
-    "three": "./vendor/three/three.module.min.js",
-    "three/examples/jsm/geometries/RoundedBoxGeometry.js": "./vendor/three/RoundedBoxGeometry.js"
-  }
-}
-</script>
-<script type="module">
-  import { createAvatar } from './src/avatar.js'
+角色改编自 [CrossPet](https://github.com/lokicorvus/crosspet/tree/6e98970/characters/gemini) 社区原画，参考了 [Hagemi Pet](https://github.com/KCFindstr/hagemi-pet-agy) 收录的形象。本项目为非官方创作。
 
-  const actor = createAvatar(document.querySelector('#host'))
-  function draw(ms) {
-    actor.render(ms / 1000, { motion: 'glance', yaw: 0 })
-    requestAnimationFrame(draw)
-  }
-  requestAnimationFrame(draw)
-</script>
-```
-
-`actor.render(seconds, options)` samples one frame at an absolute time. For offline export, pass `frameNumber / fps`. For a voiced shot, use `audio.currentTime` and pass the desired expression for that frame.
-
-```js
-actor.render(2.8, { motion: 'idle', mouth: 0.46, round: 0.18, gaze: 0.24 })
-```
-
-`mouth`, `round`, `blink` and `wink` take values from 0 to 1. `gaze` ranges from −1 to 1. `headphones` takes a boolean. Omit a field to use that motion’s original value. In the built-in studio or overlay, call `window.avatarPreview.setVoice({ mouth: 0.4, round: 0.1 })` from the page and pass `null` to release control. The [voice player](./examples/voice.js) shows how to drive the mouth from sound.
-
-## What to edit
-
-| File | Role |
-| --- | --- |
-| [avatar/host.js](./avatar/host.js) | Procedural meshes, materials, eye projection, joints, hair and chair contact |
-| [avatar/pose.js](./avatar/pose.js) · [avatar/reaction.js](./avatar/reaction.js) | Seated movement and the shorter glance |
-| [src/avatar.js](./src/avatar.js) | Render adapter and expression controls |
-| [src/studio.js](./src/studio.js) | Playback, orbit and transparent export |
-
-Run `node --test test/preview.test.mjs` to check the local server, imports and example files.
-
-## License
-
-The character, motion studies, images and sample line data are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The preview code is [MIT](./LICENSE). The fan design draws on illustrations © lokicorvus and CrossPet contributors, via KCFindstr’s Hagemi Pet, with community design associated with ZipZipPipe. See [NOTICE.md](./NOTICE.md) for the required credits, changes and third-party licenses. This is an unofficial fan adaptation.
-
+角色、动作和示例台词按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 分享，限非商业使用。通用预览工具采用 [MIT](./LICENSE) 许可。游戏片段仅供观看，完整署名和适用范围见[许可说明](./NOTICE.md)。
