@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="./docs/hagemi.webp" width="100%" alt="Hagemi 三维虚拟主播。她戴着耳机斜坐在椅子上，转头看向屏幕，又回过头来眨了一下眼。">
+  <a href="./docs/hagemi.webp"><img src="./docs/cover.jpg" width="100%" alt="Hagemi 三维虚拟主播戴着耳机斜坐在椅子上。点击封面看她回头眨眼。"></a>
 </p>
 
 <p align="center">
-  <a href="./README.en.md">English</a>　·　<a href="./README.zh-CN.md">中文使用指南</a>　·　<a href="https://github.com/rubyone2022/hagemi-3d-avatar/archive/refs/heads/main.zip">下载完整项目</a>　·　<a href="./NOTICE.md">署名与许可</a>
+  <a href="./docs/hagemi.webp">▶ 6 秒回望</a>　·　<a href="./README.en.md">English</a>　·　<a href="./README.zh-CN.md">中文使用指南</a>　·　<a href="https://github.com/rubyone2022/hagemi-3d-avatar/archive/refs/heads/main.zip">下载完整项目</a>　·　<a href="./NOTICE.md">署名与许可</a>
 </p>
 
 **Hagemi 是一位可以坐在游戏画面角落里的三维虚拟主播。** 她握着手柄看向屏幕，听见动静时耳朵轻轻一抖。等她转过头，发梢和尾巴还会多晃一下。
